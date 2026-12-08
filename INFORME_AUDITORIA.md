@@ -167,3 +167,42 @@ En operaciones financieras como el registro o la anulación de una venta, una fa
 
 **3. ¿Qué aprendizajes deja auditar e implementar el mismo contrato en Java (Spring Boot) y .NET 8 (ASP.NET Core)?**  
 Comparar ambos ecosistemas demuestra que los principios de ingeniería son idénticos aunque cambien las abstracciones. Spring Boot resuelve transacciones y reintentos de forma declarativa mediante proxies AOP (`@Transactional`, `@Retryable`) y `JdbcTemplate`, mientras que ASP.NET Core con ADO.NET puro favorece un control explícito y predecible (`BeginTransactionAsync`, `CommitAsync`, políticas `Polly`). La auditoría también evidenció que dos implementaciones pueden compilar y pasar pruebas unitarias con mocks y aun así fallar contra la base de datos real si existen desalineaciones de contratos de procedimientos almacenados, columnas de vistas o opciones de sesión (`QUOTED_IDENTIFIER`). Por ello, la validación integrada contra el motor real y la observación mediante vistas de sistema (DMV) y logs estructurados son pasos irremplazables antes de liberar cualquier servicio a producción.
+
+---
+
+## 6. Índice de Evidencias (Capturas Organizadas por Bloque)
+
+Las capturas de respaldo generadas durante la auditoría se encuentran organizadas en [`evidencias/`](./evidencias):
+
+- **Bloque A (`evidencias/Bloque_A/`):**
+  - [`A1_A5_pool_config_java_dotnet.png`](./evidencias/Bloque_A/A1_A5_pool_config_java_dotnet.png)
+  - [`A6_A7_using_y_sin_campos_conexion.png`](./evidencias/Bloque_A/A6_A7_using_y_sin_campos_conexion.png)
+  - [`A8_dmv_sys_dm_exec_connections.png`](./evidencias/Bloque_A/A8_dmv_sys_dm_exec_connections.png)
+- **Bloque B (`evidencias/Bloque_B/`):**
+  - [`B1_versiones_java_dotnet.png`](./evidencias/Bloque_B/B1_versiones_java_dotnet.png)
+  - [`B2_B4_dependencias_pom_csproj.png`](./evidencias/Bloque_B/B2_B4_dependencias_pom_csproj.png)
+  - [`B5_estructura_capas.png`](./evidencias/Bloque_B/B5_estructura_capas.png)
+  - [`B6_C9_dtos_sin_total.png`](./evidencias/Bloque_B/B6_C9_dtos_sin_total.png)
+  - [`B7_F1_F2_plantillas_y_gitignore.png`](./evidencias/Bloque_B/B7_F1_F2_plantillas_y_gitignore.png)
+- **Bloque C (`evidencias/Bloque_C/`):**
+  - [`C1_C4_post_ventas_dotnet.png`](./evidencias/Bloque_C/C1_C4_post_ventas_dotnet.png)
+  - [`C1_C4_post_ventas_java.png`](./evidencias/Bloque_C/C1_C4_post_ventas_java.png)
+  - [`C5_anular_venta_200_409_404.png`](./evidencias/Bloque_C/C5_anular_venta_200_409_404.png)
+  - [`C6_C8_consultas_stock_ventas_movimientos.png`](./evidencias/Bloque_C/C6_C8_consultas_stock_ventas_movimientos.png)
+  - [`C10_swagger_dotnet.png`](./evidencias/Bloque_C/C10_swagger_dotnet.png)
+  - [`C10_swagger_java.png`](./evidencias/Bloque_C/C10_swagger_java.png)
+- **Bloque D (`evidencias/Bloque_D/`):**
+  - [`D1_D4_transacciones_java.png`](./evidencias/Bloque_D/D1_D4_transacciones_java.png)
+  - [`D2_D3_commit_rollback_sqlserver.png`](./evidencias/Bloque_D/D2_D3_commit_rollback_sqlserver.png)
+- **Bloque E (`evidencias/Bloque_E/`):**
+  - [`E1_E3_manejador_global_y_mapeo.png`](./evidencias/Bloque_E/E1_E3_manejador_global_y_mapeo.png)
+  - [`E4_retry_deadlock_1205.png`](./evidencias/Bloque_E/E4_retry_deadlock_1205.png)
+- **Bloque F (`evidencias/Bloque_F/`):**
+  - [`F3_F4_consultas_parametrizadas_sin_select_star.png`](./evidencias/Bloque_F/F3_F4_consultas_parametrizadas_sin_select_star.png)
+- **Bloque G (`evidencias/Bloque_G/`):**
+  - [`G1_swagger_dotnet.png`](./evidencias/Bloque_G/G1_swagger_dotnet.png)
+  - [`G1_swagger_java.png`](./evidencias/Bloque_G/G1_swagger_java.png)
+  - [`G2_G3_logs_info_y_error.png`](./evidencias/Bloque_G/G2_G3_logs_info_y_error.png)
+  - [`G4_health_dotnet.png`](./evidencias/Bloque_G/G4_health_dotnet.png)
+  - [`G4_health_java.png`](./evidencias/Bloque_G/G4_health_java.png)
+  - [`G5_readme_documentacion.png`](./evidencias/Bloque_G/G5_readme_documentacion.png)
