@@ -4,7 +4,7 @@
 **Fecha:** 24 de noviembre de 2026  
 **Repositorio:** [https://github.com/danieluuu1/Actividad-Java-y-.NET](https://github.com/danieluuu1/Actividad-Java-y-.NET)  
 **Versión en PDF:** [Informe_Tecnico_Comisariato_Java_y_NET.pdf](./Informe_Tecnico_Comisariato_Java_y_NET.pdf)  
-**Informe de Auditoría Técnica:** [INFORME_AUDITORIA.md](./INFORME_AUDITORIA.md) (auditoría de los 7 bloques / 39 ítems, correcciones y diagnóstico DMV)
+**Informe de Auditoría Técnica:** [INFORME_AUDITORIA.md](./INFORME_AUDITORIA.md) · **PDF:** [Informe_Auditoria_Comisariato_Java_y_NET.pdf](./Informe_Auditoria_Comisariato_Java_y_NET.pdf) (auditoría de los 7 bloques / 39 ítems, correcciones, diagnóstico DMV y 25 capturas)
 
 ---
 
