@@ -1,4 +1,5 @@
 using System.Data;
+using System.Text.Json;
 using Comisariato.Api.DTOs;
 using Comisariato.Api.Infrastructure;
 using Microsoft.Data.SqlClient;
@@ -35,15 +36,16 @@ public sealed class VentaRepository : IVentaRepository
                 request.ClienteID.HasValue ? request.ClienteID.Value : DBNull.Value;
             command.Parameters.Add("@EmpleadoID", SqlDbType.Int).Value = request.EmpleadoID;
             command.Parameters.Add("@FormaPago", SqlDbType.NVarChar, 30).Value = request.FormaPago;
-            command.Parameters.Add("@ProductoID", SqlDbType.Int).Value = request.ProductoID;
-            command.Parameters.Add("@Cantidad", SqlDbType.Int).Value = request.Cantidad;
 
-            var ventaIdParameter = command.Parameters.Add("@VentaID", SqlDbType.Int);
-            ventaIdParameter.Direction = ParameterDirection.Output;
+            var detallesJson = JsonSerializer.Serialize(new[]
+            {
+                new { productoId = request.ProductoID, cantidad = request.Cantidad, descuento = 0.00m }
+            });
+            command.Parameters.Add("@Detalles", SqlDbType.NVarChar, -1).Value = detallesJson;
 
-            await command.ExecuteNonQueryAsync(cancellationToken);
+            var scalar = await command.ExecuteScalarAsync(cancellationToken);
 
-            var ventaId = ventaIdParameter.Value is int value ? value : 0;
+            var ventaId = scalar is not null && scalar != DBNull.Value ? Convert.ToInt32(scalar) : 0;
             if (ventaId <= 0)
             {
                 throw new InvalidOperationException(
@@ -165,8 +167,6 @@ public sealed class VentaRepository : IVentaRepository
             };
 
             command.Parameters.Add("@VentaID", SqlDbType.Int).Value = ventaId;
-            command.Parameters.Add("@EmpleadoID", SqlDbType.Int).Value =
-                empleadoId.HasValue ? empleadoId.Value : DBNull.Value;
 
             await command.ExecuteNonQueryAsync(cancellationToken);
         }

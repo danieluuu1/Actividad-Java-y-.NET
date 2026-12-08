@@ -24,9 +24,9 @@ public sealed class ProductoRepository : IProductoRepository
 
         await using var command = new SqlCommand(
             """
-            SELECT ProductoID, Nombre, Stock, StockMinimo, Categoria
+            SELECT ProductoID, CodigoBarras, Nombre, PrecioVenta, Stock, StockMinimo
             FROM dbo.vw_ProductosStockBajo
-            ORDER BY Stock ASC, Nombre ASC;
+            ORDER BY Stock ASC, ProductoID ASC;
             """,
             connection);
         command.CommandTimeout = CommandTimeoutSeconds;
@@ -34,20 +34,22 @@ public sealed class ProductoRepository : IProductoRepository
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
 
         var oProductoID = reader.GetOrdinal("ProductoID");
+        var oCodigoBarras = reader.GetOrdinal("CodigoBarras");
         var oNombre = reader.GetOrdinal("Nombre");
+        var oPrecioVenta = reader.GetOrdinal("PrecioVenta");
         var oStock = reader.GetOrdinal("Stock");
         var oStockMinimo = reader.GetOrdinal("StockMinimo");
-        var oCategoria = reader.GetOrdinal("Categoria");
 
         var productos = new List<ProductoStockBajoResponse>();
         while (await reader.ReadAsync(cancellationToken))
         {
             productos.Add(new ProductoStockBajoResponse(
                 ProductoID: reader.GetInt32(oProductoID),
+                CodigoBarras: reader.GetString(oCodigoBarras),
                 Nombre: reader.GetString(oNombre),
+                PrecioVenta: reader.GetDecimal(oPrecioVenta),
                 Stock: reader.GetInt32(oStock),
-                StockMinimo: reader.GetInt32(oStockMinimo),
-                Categoria: reader.GetString(oCategoria)));
+                StockMinimo: reader.GetInt32(oStockMinimo)));
         }
 
         return productos;

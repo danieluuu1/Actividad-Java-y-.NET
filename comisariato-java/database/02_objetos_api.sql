@@ -1,5 +1,7 @@
 -- Complemento del taller. Ejecutar DESPUES de 01_base_original.sql en Comisariato.
 -- No elimina ni reinicia datos. SQL Server 2016 SP1+; compatibilidad >= 130.
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
 SET NOCOUNT ON;
 IF DB_NAME() = N'master' OR OBJECT_ID(N'dbo.Productos', N'U') IS NULL
     THROW 51000, 'Seleccione la base Comisariato ya instalada antes de ejecutar este script.', 1;

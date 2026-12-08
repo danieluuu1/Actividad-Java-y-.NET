@@ -16,17 +16,27 @@ public static class SqlExceptionTranslator
     {
         switch (exception.Number)
         {
-            case 50001:
-                mapped = new BusinessRuleException(exception.Message);
+            case 51000:
+                mapped = new InputValidationException(exception.Message);
                 return true;
 
-            case 50002:
-                mapped = new BusinessRuleException("Stock insuficiente para la venta.");
+            case 51004:
+                mapped = new NotFoundException(exception.Message);
                 return true;
 
+            case 51009:
             case 2627:
             case 2601:
                 mapped = new ConflictException("Ya existe una venta con el NumeroFactura indicado.");
+                return true;
+
+            case 51022:
+            case 50002:
+                mapped = new BusinessRuleException(exception.Message);
+                return true;
+
+            case 50001:
+                mapped = new BusinessRuleException(exception.Message);
                 return true;
 
             case 547:
@@ -50,10 +60,12 @@ public static class SqlExceptionTranslator
     {
         switch (exception.Number)
         {
+            case 51004:
             case 50001:
                 mapped = new NotFoundException("La venta no existe.");
                 return true;
 
+            case 51009:
             case 50002:
                 mapped = new ConflictException("La venta no está completada o ya fue anulada.");
                 return true;
